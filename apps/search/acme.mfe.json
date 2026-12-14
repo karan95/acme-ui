@@ -1,0 +1,4 @@
+{
+  "route": "search",
+  "exposes": "mount"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "acme-ui",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.28.5",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "lint": "node scripts/pad.mjs lint oxlint && oxlint .",
+    "lint:eslint": "node scripts/pad.mjs lint eslint && nx show projects > /dev/null && eslint .",
+    "format": "node scripts/pad.mjs format oxfmt && oxfmt --check .",
+    "format:prettier": "node scripts/pad.mjs format prettier && prettier --check .",
+    "format:write": "prettier --write .",
+    "boundaries": "nx show projects > /dev/null && eslint -c eslint.boundaries.config.mjs .",
+    "contract:all": "node scripts/contract-check.mjs --all",
+    "manifest": "node scripts/make-manifest.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@nx/eslint-plugin": "24.0.7",
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.11",
+    "eslint": "10.15.0",
+    "eslint-config-prettier": "10.1.8",
+    "lefthook": "2.2.4",
+    "nx": "24.0.7",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

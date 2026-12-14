@@ -1,0 +1,4 @@
+{
+  "route": "catalog",
+  "exposes": "mount"
+}

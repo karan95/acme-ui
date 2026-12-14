@@ -1,0 +1,30 @@
+{
+  "name": "@acme/feature-payments",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "node ../../scripts/pad.mjs build && vite build",
+    "typecheck": "node ../../scripts/pad.mjs typecheck && tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@acme/ui-kit": "workspace:*",
+    "@acme/client-orders": "workspace:*",
+    "@acme/auth-crypto": "workspace:*",
+    "@acme/feature-flags": "workspace:*"
+  },
+  "devDependencies": {
+    "@acme/test-utils": "workspace:*"
+  },
+  "nx": {
+    "tags": [
+      "type:lib",
+      "scope:team-payments",
+      "trust:restricted-allowed"
+    ]
+  }
+}

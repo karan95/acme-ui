@@ -1,0 +1,296 @@
+{
+  "notes": [
+    "Simulated workload so a small sample repo behaves like a large one in CI (disclosed in the deck).",
+    "Each task sleeps for the listed ms before running the real tool. Cached tasks skip it, like real work.",
+    "ACME_WORKLOAD_SCALE (default 1) scales all padding. ACME_PAD=0 disables it (local dev).",
+    "Lint/format ratios model published speed-ups (Oxlint ~50x ESLint, Oxfmt ~30x Prettier)."
+  ],
+  "baselineTargetsMs": {
+    "typecheck": 300000,
+    "test": 480000,
+    "build": 480000,
+    "contract": 120000,
+    "e2e": 480000,
+    "lint": 180000,
+    "format": 60000,
+    "nxParallel": 3
+  },
+  "root": {
+    "lint": {
+      "eslint": 180000,
+      "oxlint": 3600
+    },
+    "format": {
+      "prettier": 60000,
+      "oxfmt": 2000
+    }
+  },
+  "packages": {
+    "@acme/design-tokens": {
+      "typecheck": 19800,
+      "build": 21396,
+      "tests": 14,
+      "testPerTestMs": 2341
+    },
+    "@acme/ui-kit": {
+      "typecheck": 18360,
+      "build": 26306,
+      "tests": 11,
+      "testPerTestMs": 3401
+    },
+    "@acme/utils-core": {
+      "typecheck": 22168,
+      "build": 20959,
+      "tests": 14,
+      "testPerTestMs": 2324
+    },
+    "@acme/utils-format": {
+      "typecheck": 20446,
+      "build": 22113,
+      "tests": 7,
+      "testPerTestMs": 5683
+    },
+    "@acme/utils-date": {
+      "typecheck": 15783,
+      "build": 27446,
+      "tests": 7,
+      "testPerTestMs": 4576
+    },
+    "@acme/utils-http": {
+      "typecheck": 19098,
+      "build": 28918,
+      "tests": 11,
+      "testPerTestMs": 3163
+    },
+    "@acme/utils-validation": {
+      "typecheck": 16710,
+      "build": 24618,
+      "tests": 8,
+      "testPerTestMs": 5226
+    },
+    "@acme/contracts": {
+      "typecheck": 20022,
+      "build": 20893,
+      "tests": 9,
+      "testPerTestMs": 4352
+    },
+    "@acme/test-utils": {
+      "typecheck": 22291,
+      "build": 21874,
+      "tests": 9,
+      "testPerTestMs": 4945
+    },
+    "@acme/auth-crypto": {
+      "typecheck": 18586,
+      "build": 21982,
+      "tests": 9,
+      "testPerTestMs": 4739
+    },
+    "@acme/client-catalog": {
+      "typecheck": 16490,
+      "build": 19306,
+      "tests": 12,
+      "testPerTestMs": 2873
+    },
+    "@acme/client-orders": {
+      "typecheck": 22447,
+      "build": 26480,
+      "tests": 9,
+      "testPerTestMs": 4055
+    },
+    "@acme/client-account": {
+      "typecheck": 21163,
+      "build": 26736,
+      "tests": 9,
+      "testPerTestMs": 3561
+    },
+    "@acme/client-search": {
+      "typecheck": 17028,
+      "build": 26887,
+      "tests": 14,
+      "testPerTestMs": 2040
+    },
+    "@acme/client-cart": {
+      "typecheck": 15994,
+      "build": 29765,
+      "tests": 8,
+      "testPerTestMs": 4900
+    },
+    "@acme/client-support": {
+      "typecheck": 18854,
+      "build": 19469,
+      "tests": 10,
+      "testPerTestMs": 3236
+    },
+    "@acme/state": {
+      "typecheck": 20605,
+      "build": 29960,
+      "tests": 11,
+      "testPerTestMs": 3708
+    },
+    "@acme/i18n": {
+      "typecheck": 19889,
+      "build": 23676,
+      "tests": 10,
+      "testPerTestMs": 4291
+    },
+    "@acme/analytics": {
+      "typecheck": 14171,
+      "build": 29943,
+      "tests": 11,
+      "testPerTestMs": 2585
+    },
+    "@acme/feature-flags": {
+      "typecheck": 18572,
+      "build": 20073,
+      "tests": 8,
+      "testPerTestMs": 4406
+    },
+    "@acme/feature-product-card": {
+      "typecheck": 22026,
+      "build": 19750,
+      "tests": 8,
+      "testPerTestMs": 5179
+    },
+    "@acme/feature-cart-drawer": {
+      "typecheck": 14618,
+      "build": 18584,
+      "tests": 8,
+      "testPerTestMs": 3636
+    },
+    "@acme/feature-checkout-flow": {
+      "typecheck": 19717,
+      "build": 22809,
+      "tests": 8,
+      "testPerTestMs": 5516
+    },
+    "@acme/feature-profile": {
+      "typecheck": 14432,
+      "build": 24296,
+      "tests": 12,
+      "testPerTestMs": 2496
+    },
+    "@acme/feature-search-bar": {
+      "typecheck": 16651,
+      "build": 25892,
+      "tests": 7,
+      "testPerTestMs": 5632
+    },
+    "@acme/feature-order-history": {
+      "typecheck": 14717,
+      "build": 29419,
+      "tests": 7,
+      "testPerTestMs": 5607
+    },
+    "@acme/feature-support-chat": {
+      "typecheck": 15885,
+      "build": 19341,
+      "tests": 12,
+      "testPerTestMs": 2562
+    },
+    "@acme/feature-admin-tables": {
+      "typecheck": 21519,
+      "build": 27212,
+      "tests": 8,
+      "testPerTestMs": 4267
+    },
+    "@acme/feature-recommendations": {
+      "typecheck": 19133,
+      "build": 29852,
+      "tests": 7,
+      "testPerTestMs": 4240
+    },
+    "@acme/feature-payments": {
+      "typecheck": 14391,
+      "build": 21801,
+      "tests": 8,
+      "testPerTestMs": 4806
+    },
+    "@acme/feature-notifications": {
+      "typecheck": 15766,
+      "build": 27053,
+      "tests": 6,
+      "testPerTestMs": 5460
+    },
+    "@acme/shell": {
+      "typecheck": 44153,
+      "build": 61777,
+      "tests": 11,
+      "testPerTestMs": 2769,
+      "e2eTests": 10,
+      "e2ePerTestMs": 4959
+    },
+    "@acme/checkout": {
+      "typecheck": 37463,
+      "build": 74307,
+      "tests": 7,
+      "testPerTestMs": 5427,
+      "contract": 32998,
+      "e2eTests": 8,
+      "e2ePerTestMs": 5697
+    },
+    "@acme/catalog": {
+      "typecheck": 43518,
+      "build": 85399,
+      "tests": 10,
+      "testPerTestMs": 4259,
+      "contract": 48910,
+      "e2eTests": 10,
+      "e2ePerTestMs": 6495
+    },
+    "@acme/account": {
+      "typecheck": 34291,
+      "build": 59605,
+      "tests": 9,
+      "testPerTestMs": 3621,
+      "contract": 46677,
+      "e2eTests": 10,
+      "e2ePerTestMs": 6504
+    },
+    "@acme/search": {
+      "typecheck": 36750,
+      "build": 91790,
+      "tests": 12,
+      "testPerTestMs": 3409,
+      "contract": 51938,
+      "e2eTests": 8,
+      "e2ePerTestMs": 6595
+    },
+    "@acme/cart": {
+      "typecheck": 28976,
+      "build": 75870,
+      "tests": 14,
+      "testPerTestMs": 2413,
+      "contract": 52642,
+      "e2eTests": 6,
+      "e2ePerTestMs": 8715
+    },
+    "@acme/orders": {
+      "typecheck": 29239,
+      "build": 88865,
+      "tests": 13,
+      "testPerTestMs": 2239,
+      "contract": 37358,
+      "e2eTests": 9,
+      "e2ePerTestMs": 6010
+    },
+    "@acme/support": {
+      "typecheck": 38761,
+      "build": 71132,
+      "tests": 9,
+      "testPerTestMs": 4687,
+      "contract": 45992,
+      "e2eTests": 10,
+      "e2ePerTestMs": 4503
+    },
+    "@acme/admin": {
+      "typecheck": 39517,
+      "build": 76446,
+      "tests": 7,
+      "testPerTestMs": 4766,
+      "contract": 43485,
+      "e2eTests": 7,
+      "e2ePerTestMs": 7240
+    }
+  }
+}

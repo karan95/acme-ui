@@ -1,0 +1,19 @@
+# ADR-0013: fast local feedback; CI stays authoritative (it re-checks everything, cheaply, from the cache).
+# Budgets: pre-commit <= 5 s, pre-push <= 60 s on a typical change. Skip: LEFTHOOK=0 git commit ... or --no-verify.
+# Tip: export NX_SELF_HOSTED_REMOTE_CACHE_SERVER + a read-only token to reuse CI results locally.
+pre-commit:
+  parallel: true
+  commands:
+    lint:
+      glob: '*.{ts,tsx,js,mjs}'
+      run: pnpm exec oxlint {staged_files}
+    format:
+      glob: '*.{ts,tsx,js,mjs,json,md,yml,yaml}'
+      run: pnpm exec oxfmt {staged_files} && git add {staged_files}
+      stage_fixed: true
+    secrets:
+      run: command -v gitleaks >/dev/null && gitleaks git --staged --redact --no-banner || echo "gitleaks not installed locally; CI runs it"
+pre-push:
+  commands:
+    affected:
+      run: pnpm exec nx affected -t typecheck test --base=origin/main --parallel=4

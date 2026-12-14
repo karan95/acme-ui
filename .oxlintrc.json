@@ -1,0 +1,11 @@
+{
+  "categories": {
+    "correctness": "error"
+  },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/.nx/**",
+    "**/test-results/**",
+    "**/playwright-report/**"
+  ]
+}

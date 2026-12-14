@@ -1,0 +1,89 @@
+# BASELINE pipeline: the "before" shape: eight serial stages.
+# Serial stages, no caching, every MR runs everything. Replaced by ci-release-agent on Day 2.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+variables:
+  npm_config_registry: http://npm-proxy.example.internal:4873
+  NX_NO_CLOUD: "true"
+  NX_DAEMON: "false"
+  DO_NOT_TRACK: "1"
+  PNPM_VERSION: "11.28.5"
+  PREVIEW_BASE: http://edge.example.internal/preview
+
+default:
+  image: node:26-bookworm-slim
+  tags: [acme-local]
+  before_script:
+    - npm install -g pnpm@${PNPM_VERSION} --silent
+    - pnpm install --frozen-lockfile
+
+stages: [install, lint, typecheck, test, build, contract, deploy, e2e]
+
+install:
+  stage: install
+  script:
+    - pnpm list --depth -1
+
+lint:
+  stage: lint
+  script:
+    - pnpm run lint:eslint
+    - pnpm run format:prettier
+
+typecheck:
+  stage: typecheck
+  script:
+    - pnpm nx run-many -t typecheck --skip-nx-cache --parallel=3
+
+test:
+  stage: test
+  script:
+    - pnpm nx run-many -t test --skip-nx-cache --parallel=3
+
+build:
+  stage: build
+  script:
+    - pnpm nx run-many -t build --skip-nx-cache --parallel=3
+    - node scripts/make-manifest.mjs --env preview-${CI_PIPELINE_IID}
+  artifacts:
+    paths: [apps/*/dist]
+    expire_in: 1 day
+
+contract:
+  stage: contract
+  script:
+    - pnpm nx run-many -t contract --skip-nx-cache --exclude-task-dependencies --parallel=3
+    - node scripts/contract-check.mjs --all
+
+deploy_preview:
+  stage: deploy
+  image:
+    name: amazon/aws-cli:2.42.2
+    entrypoint: ['']
+  variables:
+    AWS_ACCESS_KEY_ID: $S3_ACCESS_KEY
+    AWS_SECRET_ACCESS_KEY: $S3_SECRET_KEY
+    AWS_DEFAULT_REGION: us-east-1
+  before_script: []
+  script:
+    - for app in shell checkout catalog account search cart orders support admin; do aws --endpoint-url http://s3.example.internal:9000 s3 sync "apps/$app/dist" "s3://previews/$CI_PIPELINE_IID/$app" --only-show-errors; done
+  environment:
+    name: review/$CI_COMMIT_REF_SLUG
+    url: $PREVIEW_BASE/$CI_PIPELINE_IID/shell/index.html
+
+e2e:
+  stage: e2e
+  image: mcr.microsoft.com/playwright:v1.65.1-noble
+  variables:
+    PREVIEW_URL: $PREVIEW_BASE/$CI_PIPELINE_IID/shell/
+  script:
+    - pnpm nx run-many -t e2e --parallel=1
+  artifacts:
+    when: always
+    reports:
+      junit: e2e/*/test-results/junit.xml
+    paths: [e2e/*/test-results]
+    expire_in: 7 days

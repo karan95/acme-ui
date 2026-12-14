@@ -1,0 +1,4 @@
+{
+  "route": "checkout",
+  "exposes": "mount"
+}

@@ -1,0 +1,20 @@
+# ci-release-agent config (SPEC-001). Everything else uses defaults.
+version: 1
+apps:
+  shell: '@acme/shell'
+  metadataFile: acme.mfe.json
+cache:
+  url: http://cacheiro.example.internal:8090
+deploy:
+  endpoint: http://s3.example.internal:9000
+  publicBaseUrl: http://edge.example.internal
+artifacts:
+  url: http://jfrog.example.internal:8081
+  repo: fe-generic-local
+signing:
+  publicKeyFile: cra-signing.pub.pem
+registry:
+  npm: http://npm-proxy.example.internal:4873
+  internalScopes: ['@acme']
+gitlab:
+  tier: free # gitlab.com Free: no merge train → mergeStrategy auto = up-to-date (ADR-0023)

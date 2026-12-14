@@ -1,0 +1,23 @@
+{
+  "name": "@acme/shell-e2e",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  },
+  "nx": {
+    "tags": [
+      "type:e2e",
+      "scope:team-platform",
+      "trust:public"
+    ],
+    "implicitDependencies": [
+      "@acme/shell",
+      "@acme/shell"
+    ]
+  }
+}

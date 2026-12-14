@@ -1,0 +1,4 @@
+{
+  "route": "orders",
+  "exposes": "mount"
+}

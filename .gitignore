@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.nx/
+test-results/
+playwright-report/
+.env

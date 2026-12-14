@@ -1,0 +1,10 @@
+# OPTIMISED pipeline: ci-release-agent plans the minimum safe work per change (SPEC-002)
+# and runs it as a DAG child pipeline on cached results. Roll back = restore the baseline file.
+include:
+  - component: $CI_SERVER_FQDN/your-group/ci-release-agent/fe-pipeline@1.5.0
+    inputs:
+      runner-tag: acme-local
+      image: cra-runner:1.5.0
+
+variables:
+  npm_config_registry: http://npm-proxy.example.internal:4873

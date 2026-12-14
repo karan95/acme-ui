@@ -1,0 +1,4 @@
+{
+  "route": "cart",
+  "exposes": "mount"
+}

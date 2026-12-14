@@ -1,0 +1,27 @@
+{
+  "name": "@acme/admin",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ../../scripts/pad.mjs build && vite build",
+    "typecheck": "node ../../scripts/pad.mjs typecheck && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "contract": "node ../../scripts/pad.mjs contract && node ../../scripts/contract-check.mjs"
+  },
+  "dependencies": {
+    "@acme/ui-kit": "workspace:*",
+    "@acme/feature-admin-tables": "workspace:*",
+    "@acme/feature-flags": "workspace:*"
+  },
+  "devDependencies": {
+    "@acme/test-utils": "workspace:*"
+  },
+  "nx": {
+    "tags": [
+      "type:app",
+      "scope:team-admin",
+      "trust:public"
+    ]
+  }
+}

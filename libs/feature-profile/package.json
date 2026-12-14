@@ -1,0 +1,29 @@
+{
+  "name": "@acme/feature-profile",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "node ../../scripts/pad.mjs build && vite build",
+    "typecheck": "node ../../scripts/pad.mjs typecheck && tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@acme/ui-kit": "workspace:*",
+    "@acme/client-account": "workspace:*",
+    "@acme/auth-crypto": "workspace:*"
+  },
+  "devDependencies": {
+    "@acme/test-utils": "workspace:*"
+  },
+  "nx": {
+    "tags": [
+      "type:lib",
+      "scope:team-identity",
+      "trust:restricted-allowed"
+    ]
+  }
+}

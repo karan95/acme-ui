@@ -1,0 +1,23 @@
+{
+  "name": "@acme/test-utils",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "node ../../scripts/pad.mjs build && vite build",
+    "typecheck": "node ../../scripts/pad.mjs typecheck && tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "nx": {
+    "tags": [
+      "type:lib",
+      "scope:team-platform",
+      "trust:public"
+    ]
+  }
+}

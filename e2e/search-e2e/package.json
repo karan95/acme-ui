@@ -1,0 +1,23 @@
+{
+  "name": "@acme/search-e2e",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  },
+  "nx": {
+    "tags": [
+      "type:e2e",
+      "scope:team-search",
+      "trust:public"
+    ],
+    "implicitDependencies": [
+      "@acme/search",
+      "@acme/shell"
+    ]
+  }
+}

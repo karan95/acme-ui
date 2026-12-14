@@ -1,0 +1,27 @@
+{
+  "name": "@acme/utils-date",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "node ../../scripts/pad.mjs build && vite build",
+    "typecheck": "node ../../scripts/pad.mjs typecheck && tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@acme/utils-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@acme/test-utils": "workspace:*"
+  },
+  "nx": {
+    "tags": [
+      "type:lib",
+      "scope:team-platform",
+      "trust:public"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - libs/*
+  - e2e/*
+
+# ADR-0018: supply chain.
+# Install scripts are blocked unless listed here (pnpm 11 `allowBuilds`; pnpm 10 called it onlyBuiltDependencies).
+allowBuilds:
+  nx: true
+  lefthook: true # installs the git hooks (ADR-0013)
+# New versions must be at least 3 days old (minutes).
+minimumReleaseAge: 4320
